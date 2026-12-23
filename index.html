@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101a3d">
+<title>Skyline Sprint</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<canvas id="game"></canvas>
+<div id="ui">
+
+<section id="home" class="screen active">
+<div class="home-art">
+<div class="orbit">✦</div>
+<div class="logo-icon">▰<span>↗</span></div>
+<p class="eyebrow">THE CITY IS YOUR PLAYGROUND</p>
+<h1>SKYLINE<br><em>SPRINT</em></h1>
+<p class="subtitle">Run the roofs. Own the skyline.</p>
+</div>
+<div class="home-buttons">
+<button class="btn primary" data-action="levels">▶ PLAY NOW</button>
+<div class="row">
+<button class="btn secondary" data-action="shop">◈ SHOP</button>
+<button class="btn secondary" data-action="characters">♟ RUNNERS</button>
+</div>
+<button class="btn subtle" data-action="settings">⚙ SETTINGS</button>
+</div>
+<div class="home-foot">DRAG JOYSTICK TO RUN & JUMP</div>
+</section>
+
+<section id="levels" class="screen">
+<div class="panel">
+<div class="head">
+<button class="back" data-action="home">‹</button>
+<div>
+<p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+<h2>THE ROOFTOPS</h2>
+</div>
+</div>
+<p id="level-summary" class="panel-caption"></p>
+<div id="level-grid" class="level-grid"></div>
+<p class="tip">★ Complete a course to unlock the next one. Completed courses can be replayed.</p>
+</div>
+</section>
+
+<section id="shop" class="screen">
+<div class="panel wide">
+<div class="head">
+<button class="back" data-action="home">‹</button>
+<div><p class="eyebrow">BUILD YOUR LEGEND</p><h2>RUNNER SHOP</h2></div>
+</div>
+<div id="shop-grid" class="card-grid"></div>
+</div>
+</section>
+
+<section id="characters" class="screen">
+<div class="panel wide">
+<div class="head">
+<button class="back" data-action="home">‹</button>
+<div><p class="eyebrow">YOUR COLLECTION</p><h2>SELECT A RUNNER</h2></div>
+</div>
+<div id="character-grid" class="card-grid"></div>
+<button class="btn primary section-button" data-action="upgrades">⚡ UPGRADES</button>
+</div>
+</section>
+
+<section id="upgrades" class="screen">
+<div class="panel">
+<div class="head">
+<button class="back" data-action="characters">‹</button>
+<div><p class="eyebrow">GET STRONGER</p><h2>UPGRADE LAB</h2></div>
+</div>
+<p id="upgrade-caption" class="panel-caption"></p>
+<div id="upgrade-list"></div>
+</div>
+</section>
+
+<section id="settings" class="screen">
+<div class="panel">
+<div class="head">
+<button class="back" data-action="home">‹</button>
+<div><p class="eyebrow">MAKE IT YOURS</p><h2>SETTINGS</h2></div>
+</div>
+<div class="setting-row">
+<span>🔊 Sound effects</span>
+<button id="sound-toggle" class="btn secondary" data-action="sound"></button>
+</div>
+<div class="setting-row">
+<span>♫ Background music</span>
+<button id="music-toggle" class="btn secondary" data-action="music"></button>
+</div>
+<p class="tip">Progress is saved in this browser using LocalStorage.</p>
+<button class="btn danger" data-action="reset">RESET GAME PROGRESS</button>
+</div>
+</section>
+
+<section id="result" class="screen">
+<div class="panel result-panel">
+<div id="result-mark" class="result-mark">★</div>
+<p id="result-kicker" class="eyebrow"></p>
+<h2 id="result-title"></h2>
+<div id="result-details" class="result-details"></div>
+<div class="result-actions">
+<button id="next-btn" class="btn primary" data-action="next">NEXT LEVEL →</button>
+<button class="btn secondary" data-action="retry">↻ REPLAY / RETRY</button>
+<button class="btn subtle" data-action="home">⌂ HOME</button>
+</div>
+</div>
+</section>
+
+<section id="pause" class="screen">
+<div class="panel result-panel">
+<div class="result-mark">Ⅱ</div>
+<h2>PAUSED</h2>
+<p class="panel-caption">Take a breath. The skyline can wait.</p>
+<button class="btn primary" data-action="resume">▶ RESUME</button>
+<button class="btn secondary" data-action="restart">↻ RESTART</button>
+<button class="btn subtle" data-action="home">⌂ HOME</button>
+</div>
+</section>
+
+<div id="hud" class="hidden">
+<div class="hud-left">
+<div class="hud-pill" id="hud-level">LEVEL 1</div>
+<div class="hud-pill coins">◉ <span id="hud-coins">0</span></div>
+</div>
+<div class="hud-progress"><div id="progress-fill"></div></div>
+<div class="hud-right">
+<span id="hud-score" class="hud-pill">0 PTS</span>
+<button class="pause-button" data-action="pause">Ⅱ</button>
+</div>
+</div>
+
+<div id="controls" class="hidden">
+<div id="joystick">
+<div class="joy-rings"></div>
+<div id="stick"></div>
+<span class="joy-label">MOVE</span>
+</div>
+<button id="jump">↑<small>JUMP</small></button>
+<div id="control-hint">↑ JUMP &nbsp; ↓ DROP &nbsp; → BOOST &nbsp; ← BRAKE</div>
+</div>
+
+<div id="wallet" class="wallet">◉ <span id="wallet-value">0</span></div>
+<div id="toast"></div>
+
+<div id="confirm" class="modal hidden">
+<div class="confirm-box">
+<h2>Reset your progress?</h2>
+<p>Coins, purchased runners, upgrades, scores and unlocked levels will be deleted.</p>
+<div class="row">
+<button class="btn secondary" data-action="cancel-reset">CANCEL</button>
+<button class="btn danger" data-action="confirm-reset">RESET</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
