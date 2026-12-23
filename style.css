@@ -632,3 +632,15 @@ h2 {
   transform:translateY(5px);
   box-shadow:0 2px 0 #a55d33;
 }
+#circleButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+}
+#jumpButton {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: auto;
+}
